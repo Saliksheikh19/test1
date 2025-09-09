@@ -18,7 +18,7 @@
   --foreground: hsl(0 0% 98%);
   --border: hsl(217 32% 17%);
   --card: hsl(0 0% 10%);
-  --card-foreground: hsl(0 0% 98%);
+  --card-foreground: hsl(0, 35%, 22%);
   --card-border: hsl(217 32% 17%);
   --sidebar: hsl(0 0% 10%);
   --sidebar-foreground: hsl(0 0% 98%);

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CK97 - The Ultimate Rewards Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    colors: {
+                        background: "var(--background)",
+                        foreground: "var(--foreground)",
+                        card: {
+                            DEFAULT: "var(--card)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        popover: {
+                            DEFAULT: "var(--popover)",
+                            foreground: "var(--popover-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        destructive: {
+                            DEFAULT: "var(--destructive)",
+                            foreground: "var(--destructive-foreground)",
+                        },
+                        border: "var(--border)",
+                        input: "var(--input)",
+                        ring: "var(--ring)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    }
+                },
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        :root {
+            --background: hsl(0 0% 4%);
+            --foreground: hsl(0 0% 98%);
+            --card: hsl(0 0% 10%);
+            --card-foreground: hsl(0 0% 98%);
+            --popover: hsl(0 0% 10%);
+            --popover-foreground: hsl(0 0% 98%);
+            --primary: hsl(262 83% 58%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(217 32% 17%);
+            --secondary-foreground: hsl(0 0% 98%);
+            --muted: hsl(217 32% 17%);
+            --muted-foreground: hsl(215 20% 65%);
+            --accent: hsl(217 91% 60%);
+            --accent-foreground: hsl(0 0% 98%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 98%);
+            --border: hsl(217 32% 17%);
+            --input: hsl(217 32% 17%);
+            --ring: hsl(262 83% 58%);
+            --radius: 0.75rem;
+        }
+        
+        body {
+            background: var(--background);
+            color: var(--foreground);
+        }
+        
+        .gradient-border {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            padding: 2px;
+            border-radius: var(--radius);
+        }
+        
+        .gradient-border > * {
+            background: var(--card);
+            border-radius: calc(var(--radius) - 2px);
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        .copy-success {
+            animation: pulse 0.5s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // @COMPONENT: Navigation
+        const Navigation = ({ currentPage, setCurrentPage }) => {
+            return (
+                <nav className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex justify-between items-center h-16">
+                            <div className="flex items-center space-x-2">
+                                <!-- Gaming logo placeholder -->
+                                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=40" 
+                                     alt="CK97 Gaming Logo" 
+                                     className="h-8 w-auto rounded" />
+                                <span className="text-xl font-bold text-primary">CK97</span>
+                            </div>
+                            
+                            <div className="hidden md:flex space-x-8">
+                                <button 
+                                    onClick={() => setCurrentPage('home')}
+                                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                                        currentPage === 'home' 
+                                            ? 'text-primary bg-primary/10' 
+                                            : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                                    }`}
+                                >
+                                    Home
+                                </button>
+                                <button 
+                                    onClick={() => setCurrentPage('leaderboards')}
+                                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                                        currentPage === 'leaderboards' 
+                                            ? 'text-primary bg-primary/10' 
+                                            : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                                    }`}
+                                >
+                                    Leaderboards
+                                </button>
+                                <button 
+                                    onClick={() => setCurrentPage('rewards')}
+                                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                                        currentPage === 'rewards' 
+                                            ? 'text-primary bg-primary/10' 
+                                            : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                                    }`}
+                                >
+                                    Rewards
+                                </button>
+                            </div>
+
+                            <div className="md:hidden">
+                                <button className="text-foreground hover:text-primary">
+                                    <i className="fas fa-bars text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        // @COMPONENT: HomePage
+        const HomePage = ({ setCurrentPage }) => {
+            return (
+                <div className="min-h-screen">
+                    {/* Hero Section */}
+                    <section className="relative py-20 px-4 sm:px-6 lg:px-8">
+                        <!-- Gaming setup background with RGB lighting -->
+                        <div 
+                            className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20"
+                            style={{
+                                backgroundImage: "url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')",
+                                backgroundSize: 'cover',
+                                backgroundPosition: 'center',
+                                opacity: 0.1
+                            }}
+                        ></div>
+                        
+                        <div className="relative max-w-4xl mx-auto text-center">
+                            <!-- Main CK97 logo/emblem -->
+                            <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&h=200" 
+                                 alt="CK97 Main Logo" 
+                                 className="mx-auto mb-8 rounded-xl shadow-2xl w-48 h-48 object-cover" />
+                            
+                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                                The Ultimate Rewards Experience
+                                <span className="block text-primary mt-2">With CK97</span>
+                            </h1>
+                            
+                            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                                Sign up under CK97 affiliate code and start gaining benefits from supporting CK97! 
+                                If you do use code CK97, you can also check out our Leaderboards too below.
+                            </p>
+                            
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button 
+                                    onClick={() => setCurrentPage('leaderboards')}
+                                    className="px-8 py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-semibold transition-all hover-glow"
+                                >
+                                    Join Leaderboards
+                                </button>
+                                <button 
+                                    onClick={() => setCurrentPage('rewards')}
+                                    className="px-8 py-3 border border-border hover:bg-muted/50 text-foreground rounded-lg font-semibold transition-all"
+                                >
+                                    Rewards
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Features Section */}
+                    <section className="py-16 px-4 sm:px-6 lg:px-8">
+                        <div className="max-w-6xl mx-auto">
+                            <h2 className="text-3xl font-bold text-center mb-12">Why Choose CK97?</h2>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div className="gradient-border hover-glow transition-all">
+                                    <div className="p-6 text-center">
+                                        <i className="fas fa-trophy text-4xl text-primary mb-4"></i>
+                                        <h3 className="text-xl font-semibold mb-3">Competitive Leaderboards</h3>
+                                        <p className="text-muted-foreground">Compete against other players and climb the ranks to win exclusive prizes</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="gradient-border hover-glow transition-all">
+                                    <div className="p-6 text-center">
+                                        <i className="fas fa-gift text-4xl text-accent mb-4"></i>
+                                        <h3 className="text-xl font-semibold mb-3">Exclusive Rewards</h3>
+                                        <p className="text-muted-foreground">Access to unique promo codes and bonuses for top gaming sites</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="gradient-border hover-glow transition-all">
+                                    <div className="p-6 text-center">
+                                        <i className="fas fa-users text-4xl text-primary mb-4"></i>
+                                        <h3 className="text-xl font-semibold mb-3">Gaming Community</h3>
+                                        <p className="text-muted-foreground">Join a thriving community of gamers and unlock special benefits</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+
+        // @COMPONENT: LeaderboardCard
+        const LeaderboardCard = ({ site, logo, winners, prizePool, currency }) => {
+            return (
+                <div className="gradient-border hover-glow transition-all cursor-pointer">
+                    <div className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                            <div className="flex items-center space-x-4">
+                                <img src={logo} alt={`${site} logo`} className="w-16 h-16 rounded-lg object-cover" />
+                                <div>
+                                    <span className="inline-block px-2 py-1 bg-primary/20 text-primary text-xs rounded-full mb-2">
+                                        PARTNERED
+                                    </span>
+                                    <h3 className="text-xl font-bold">{site}</h3>
+                                    <p className="text-muted-foreground">Compete in {site} Leaderboard and win exclusive rewards</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center text-sm">
+                            <div>
+                                <p className="text-muted-foreground">Winners</p>
+                                <p className="font-semibold">{winners}</p>
+                            </div>
+                            <div className="text-right">
+                                <p className="text-muted-foreground">Prize Pool</p>
+                                <p className="font-semibold flex items-center justify-end">
+                                    {currency && <img src={currency} alt="Currency" className="w-4 h-4 mr-1" />}
+                                    {prizePool}
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <button className="w-full mt-4 px-4 py-2 bg-accent hover:bg-accent/90 text-accent-foreground rounded-lg font-medium transition-colors">
+                            View Leaderboard
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        // @COMPONENT: LeaderboardsPage
+        const LeaderboardsPage = () => {
+            const leaderboards = [
+                {
+                    site: "Roobet",
+                    logo: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=128&h=128",
+                    winners: "10 Winners",
+                    prizePool: "$1,000"
+                },
+                {
+                    site: "Packdraw",
+                    logo: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=128&h=128",
+                    winners: "8 Winners",
+                    prizePool: "$1,250"
+                },
+                {
+                    site: "CSGOGem",
+                    logo: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=128&h=128",
+                    winners: "8 Winners",
+                    prizePool: "1,000",
+                    currency: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32"
+                },
+                {
+                    site: "Chicken.gg",
+                    logo: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=128&h=128",
+                    winners: "10 Winners",
+                    prizePool: "2,000",
+                    currency: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32"
+                }
+            ];
+
+            return (
+                <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="text-center mb-12">
+                            <p className="text-primary font-semibold mb-2">COMPETE & WIN</p>
+                            <h1 className="text-4xl font-bold mb-4">CK97 Leaderboards</h1>
+                            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                                Challenge yourself against other players, climb the ranks, and win exciting prizes in our competitive leaderboards
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            {/* @MAP: leaderboards.map(leaderboard => ( */}
+                            {leaderboards.map((leaderboard, index) => (
+                                <LeaderboardCard 
+                                    key={index}
+                                    site={leaderboard.site}
+                                    logo={leaderboard.logo}
+                                    winners={leaderboard.winners}
+                                    prizePool={leaderboard.prizePool}
+                                    currency={leaderboard.currency}
+                                />
+                            ))}
+                            {/* @END_MAP */}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // @COMPONENT: RewardCard
+        const RewardCard = ({ site, logo, description, promoCode, claimLink, featured = false }) => {
+            const [copied, setCopied] = useState(false);
+
+            const copyPromoCode = () => {
+                navigator.clipboard.writeText(promoCode);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+
+            return (
+                <div className={`${featured ? 'gradient-border' : 'border border-border'} hover-glow transition-all`}>
+                    <div className="p-6">
+                        {featured && (
+                            <span className="inline-block px-3 py-1 bg-primary/20 text-primary text-xs rounded-full mb-4">
+                                FEATURED
+                            </span>
+                        )}
+                        
+                        <div className="flex items-start space-x-4 mb-4">
+                            <img src={logo} alt={`${site} logo`} className="w-12 h-12 rounded-lg object-cover" />
+                            <div className="flex-1">
+                                <h3 className="text-xl font-bold mb-1">{site}</h3>
+                                <p className="text-muted-foreground text-sm">{description}</p>
+                            </div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                            <div>
+                                <label className="text-sm text-muted-foreground block mb-1">Promo Code</label>
+                                <div className="flex items-center space-x-2">
+                                    <div className="flex-1 px-3 py-2 bg-muted/30 border border-border rounded-md font-mono text-sm">
+                                        {promoCode}
+                                    </div>
+                                    <button 
+                                        onClick={copyPromoCode}
+                                        className={`px-3 py-2 rounded-md text-sm transition-all ${
+                                            copied 
+                                                ? 'bg-green-600 text-white copy-success' 
+                                                : 'bg-muted hover:bg-muted/80 text-foreground'
+                                        }`}
+                                    >
+                                        {copied ? <i className="fas fa-check"></i> : 'Copy'}
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button 
+                                onClick={() => window.open(claimLink, '_blank')}
+                                className="w-full px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-medium transition-colors"
+                            >
+                                Claim Bonus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // @COMPONENT: RewardsPage
+        const RewardsPage = () => {
+            const rewards = [
+                {
+                    site: "Roobet",
+                    logo: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=96&h=96",
+                    description: "Cashback / Lossback",
+                    promoCode: "CK97",
+                    claimLink: "https://roobet.com/?ref=CK97",
+                    featured: true
+                },
+                {
+                    site: "Packdraw",
+                    logo: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=96&h=96",
+                    description: "5% Deposit Bonus",
+                    promoCode: "CK97",
+                    claimLink: "https://packdraw.com/?ref=CK97",
+                    featured: true
+                },
+                {
+                    site: "Rain.gg",
+                    logo: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=96&h=96",
+                    description: "Get 3 Free Cases + 5% Deposit Bonus",
+                    promoCode: "CK97",
+                    claimLink: "https://rain.gg/r/CRZ",
+                    featured: true
+                },
+                {
+                    site: "Clash.gg",
+                    logo: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=96&h=96",
+                    description: "5% Deposit Bonus & Daily Cases",
+                    promoCode: "CK97",
+                    claimLink: "https://clash.gg/r/CK97",
+                    featured: true
+                },
+                {
+                    site: "CSGOGem",
+                    logo: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=96&h=96",
+                    description: "5% Deposit Bonus & Daily Cases",
+                    promoCode: "CK97",
+                    claimLink: "https://csgogem.com/r/CK97",
+                    featured: true
+                },
+                {
+                    site: "Chicken.gg",
+                    logo: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=96&h=96",
+                    description: "5% Deposit Bonus & Cases",
+                    promoCode: "CK97",
+                    claimLink: "https://chicken.gg/r/CK97",
+                    featured: true
+                }
+            ];
+
+            return (
+                <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="text-center mb-12">
+                            <p className="text-primary font-semibold mb-2">EXCLUSIVE BONUSES</p>
+                            <h1 className="text-4xl font-bold mb-4">Claim Your Bonuses</h1>
+                            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                                Use our exclusive promo codes to get the best bonuses on your favorite gaming sites
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                            {/* @MAP: rewards.map(reward => ( */}
+                            {rewards.map((reward, index) => (
+                                <RewardCard 
+                                    key={index}
+                                    site={reward.site}
+                                    logo={reward.logo}
+                                    description={reward.description}
+                                    promoCode={reward.promoCode}
+                                    claimLink={reward.claimLink}
+                                    featured={reward.featured}
+                                />
+                            ))}
+                            {/* @END_MAP */}
+                        </div>
+
+                        {/* Responsible Gaming Section */}
+                        <div className="border border-border rounded-lg p-6 bg-card/50">
+                            <h3 className="text-lg font-semibold mb-3">Responsible Gaming</h3>
+                            <p className="text-muted-foreground text-sm leading-relaxed">
+                                We do not take responsibility for any losses from gambling in casinos and betting sites which are 
+                                linked or promoted on our website(s). As a player, you are responsible for your bets. If you feel 
+                                you may have a gambling problem, please visit{' '}
+                                <a 
+                                    href="https://www.begambleaware.org/" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="text-primary hover:underline"
+                                >
+                                    BeGambleAware.org
+                                </a>{' '}
+                                for free, confidential help and support.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // @COMPONENT: App (Main App Component)
+        const App = () => {
+            // @STATE: currentPage:string = 'home'
+            const [currentPage, setCurrentPage] = useState('home');
+
+            const renderCurrentPage = () => {
+                switch(currentPage) {
+                    case 'leaderboards':
+                        return <LeaderboardsPage />;
+                    case 'rewards':
+                        return <RewardsPage />;
+                    default:
+                        return <HomePage setCurrentPage={setCurrentPage} />;
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-background text-foreground">
+                    <Navigation currentPage={currentPage} setCurrentPage={setCurrentPage} />
+                    {renderCurrentPage()}
+                </div>
+            );
+        };
+
+        // Render the App
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
